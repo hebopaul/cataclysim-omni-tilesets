@@ -3,3 +3,4 @@
 .python-download/
 __pycache__/
 *.py[cod]
+*.stackdump
