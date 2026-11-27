@@ -1,0 +1,58 @@
+# Cataclysm Omni Tilesets
+
+Finally, all your tiles will be sprites. I've personally hated having letters fight me and half the game being like this and I understand that this is kind of unavoidable since every update keeps adding/changing items/furniture etc. 
+So instead of just making another tileset, I decided to make something that is supposed to last and can be used with almost any version to **generate complete tilesets**. 
+
+## Tilesets
+
+I only did this for one tileset (Ultica) for now, but might probably expand this in the future.
+
+## How to use it
+
+1. Download it: on this page, click the green **Code** button, then **Download ZIP**.
+2. Unzip it, and put the unzipped folder inside your game folder.
+3. Double-click `install.bat` (on Linux or Mac, run `install.sh`).
+4. Start the game and go to Settings → Graphics → Tileset, then pick **Ultica Omni**.
+
+That's it. **You must run the `install` script again whenever you update the game!**.
+
+*It uses Python so If you don't have it, the first run downloads a portable copy (about 15 MB) into this folder. Nothing gets installed on your system, and you only need internet that first time.*
+
+## Which games it works with
+
+- Any Cataclysm: Dark Days Ahead version, old or new, including experimentals.
+- All the mods that come with your game: Aftershock, Magiclysm, Xedra Evolved, DinoMod, Mind
+  Over Matter and the rest.
+- Cataclysm: Bright Nights and Cataclysm: The Last Generation.
+
+It checks which game you have and sets itself up for it, so it keeps working when you update.
+Something brand new that nobody has drawn yet may still show as a letter, same as before.
+
+## Removing it
+
+Delete the `UlticaOmni` folder inside your game's `gfx` folder, then delete this folder.
+
+## Licence
+
+Free to use, share and change under
+[CC-BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/), the same licence as
+Cataclysm and Ultica. See [LICENSE](LICENSE) for the details and credits.
+
+## How it works
+
+The folder comes with the full tileset already made: all of Ultica, plus the thousands of
+pictures I generated in the same style for everything Ultica is missing, across many game versions
+and forks. The install script just matches those pictures to your game:
+
+1. It reads your game's files to see which monsters, items, furniture and so on your version
+   (and its mods) actually has.
+2. Everything that has its own picture in the tileset gets it.
+3. If something doesn't, but the game says it looks like something else (or it's just an old
+   thing that got renamed), it gets that picture instead.
+4. If something is still missing and your game's own Ultica happens to have a picture for it,
+   it borrows that one.
+5. It saves the result as a new tileset in your game's `gfx` folder. Nothing else in your
+   game is touched.
+
+Every game update can add, rename or remove things, which is why you run it again after
+updating: it re-checks your game and matches everything up again.

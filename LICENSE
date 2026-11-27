@@ -1,0 +1,31 @@
+Cataclysm Omni Tilesets
+=======================
+
+Everything in this collection (the tileset art and the installer) is licensed under the
+Creative Commons Attribution-ShareAlike 3.0 Unported License (CC-BY-SA 3.0):
+https://creativecommons.org/licenses/by-sa/3.0/
+Full legal text: https://creativecommons.org/licenses/by-sa/3.0/legalcode
+
+You may share and adapt it for any purpose, as long as you give credit and release what you
+make from it under the same licence.
+
+Credits
+-------
+
+The art is derived from these works, all licensed CC-BY-SA 3.0:
+
+- Ultica (Ultimate Cataclysm), by the CDDA-Tilesets contributors.
+  https://github.com/I-am-Erk/CDDA-Tilesets
+  Individual sprite credits are kept in that repository under gfx/UltimateCataclysm.
+- Sprites made for Ultica by the authors of these Cataclysm: Bright Nights mods, as shipped
+  with Bright Nights (https://github.com/cataclysmbn/Cataclysm-BN):
+  - Arcana and Magic Items, by Chaosvolt
+  - Cataclysm++, by Noctifer
+  - Mythical Martial Arts, by Photoloss (maintained by Hymore246)
+  - the Tankmod sprites in Bright Nights' core data, by the Bright Nights contributors
+
+Cataclysm: Dark Days Ahead, Cataclysm: Bright Nights and Cataclysm: The Last Generation are
+licensed CC-BY-SA 3.0 by their contributors. No game files are included in this collection.
+
+All other sprites in the tilesets were made for this collection from the works above and are
+released under the same licence.

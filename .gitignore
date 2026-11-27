@@ -1,0 +1,5 @@
+# made on a player's machine by the installer
+.python/
+.python-download/
+__pycache__/
+*.py[cod]
