@@ -5,14 +5,17 @@ So instead of just making another tileset, I decided to make something that is s
 
 ## Tilesets
 
-I only did this for one tileset (Ultica) for now, but might probably expand this in the future.
+I did this for two tilesets (Ultica and Chibi Ultica) for now, but might probably expand this in the future.
+
+- **Ultica Omni**: the Ultica look.
+- **Chibi Omni**: the Chibi Ultica look.
 
 ## How to use it
 
 1. Download it: on this page, click the green **Code** button, then **Download ZIP**.
 2. Unzip it, and put the unzipped folder inside your game folder.
 3. Double-click `install.bat` (on Linux or Mac, run `install.sh`).
-4. Start the game and go to Settings → Graphics → Tileset, then pick **Ultica Omni**.
+4. Start the game and go to Settings → Graphics → Tileset, then pick **Ultica Omni** or **Chibi Omni**.
 
 That's it. **You must run the `install` script again whenever you update the game!**.
 
@@ -30,7 +33,7 @@ Something brand new that nobody has drawn yet may still show as a letter, same a
 
 ## Removing it
 
-Delete the `UlticaOmni` folder inside your game's `gfx` folder, then delete this folder.
+Delete the `UlticaOmni` and `ChibiOmni` folders inside your game's `gfx` folder, then delete this folder.
 
 ## Licence
 
@@ -56,3 +59,11 @@ and forks. The install script just matches those pictures to your game:
 
 Every game update can add, rename or remove things, which is why you run it again after
 updating: it re-checks your game and matches everything up again.
+
+The monsters and items Ultica has no picture for were drawn with an image AI running locally,
+kept to Ultica's look and sizes (starting from Ultica's own sprites where it has a similar one),
+and every one was picked by hand.
+
+Chibi Omni works the same way, with Chibi Ultica in place of Ultica. The monsters Chibi Ultica
+has no picture for were drawn with an image AI running locally, starting from Chibi Ultica's own
+sprites so they keep its look, and every one was picked by hand.

@@ -17,6 +17,7 @@ The art is derived from these works, all licensed CC-BY-SA 3.0:
 - Ultica (Ultimate Cataclysm), by the CDDA-Tilesets contributors.
   https://github.com/I-am-Erk/CDDA-Tilesets
   Individual sprite credits are kept in that repository under gfx/UltimateCataclysm.
+- Chibi Ultica, by the CDDA-Tilesets contributors (same repository, gfx/ChibiUltica).
 - Sprites made for Ultica by the authors of these Cataclysm: Bright Nights mods, as shipped
   with Bright Nights (https://github.com/cataclysmbn/Cataclysm-BN):
   - Arcana and Magic Items, by Chaosvolt
@@ -28,4 +29,7 @@ Cataclysm: Dark Days Ahead, Cataclysm: Bright Nights and Cataclysm: The Last Gen
 licensed CC-BY-SA 3.0 by their contributors. No game files are included in this collection.
 
 All other sprites in the tilesets were made for this collection from the works above and are
-released under the same licence.
+released under the same licence. In Ultica Omni and Chibi Omni, the monsters and items their base
+tileset has no sprite for were made with a locally run image model (Z-Image Turbo), starting from
+that tileset's own sprites (where it has a similar one) and descriptions from the games, then
+picked and placed by hand.
