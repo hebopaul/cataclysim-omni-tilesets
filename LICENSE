@@ -1,35 +1,73 @@
 Cataclysm Omni Tilesets
 =======================
 
-Everything in this collection (the tileset art and the installer) is licensed under the
-Creative Commons Attribution-ShareAlike 3.0 Unported License (CC-BY-SA 3.0):
+This collection has two kinds of content.
+
+1. The tilesets
+---------------
+
+tilesets/UlticaOmni/ and tilesets/ChibiOmni/
+
+Each tileset has its own licence and attribution, next to it:
+
+- tilesets/UlticaOmni/LICENSE.txt and tilesets/UlticaOmni/ATTRIBUTION.md
+- tilesets/ChibiOmni/LICENSE.txt and tilesets/ChibiOmni/ATTRIBUTION.md
+
+Both tilesets are licensed under the Creative Commons Attribution-ShareAlike 3.0 Unported
+License (CC BY-SA 3.0), except where their LICENSE.txt notes otherwise:
 https://creativecommons.org/licenses/by-sa/3.0/
-Full legal text: https://creativecommons.org/licenses/by-sa/3.0/legalcode
 
-You may share and adapt it for any purpose, as long as you give credit and release what you
-make from it under the same licence.
+The exceptions, in short:
 
-Credits
--------
+- Chibi Omni's dcss.png holds one sprite from Dungeon Crawl Stone Soup, which is CC0 1.0.
+- Some upstream per-sprite credits record outside material (photos, 3D models, OpenGameArt art).
+  Those notes, and the licences they name, are kept in each tileset's ATTRIBUTION.md.
 
-The art is derived from these works, all licensed CC-BY-SA 3.0:
+The tilesets are adaptations of the following, all CC BY-SA 3.0:
 
-- Ultica (Ultimate Cataclysm), by the CDDA-Tilesets contributors.
-  https://github.com/I-am-Erk/CDDA-Tilesets
-  Individual sprite credits are kept in that repository under gfx/UltimateCataclysm.
-- Chibi Ultica, by the CDDA-Tilesets contributors (same repository, gfx/ChibiUltica).
-- Sprites made for Ultica by the authors of these Cataclysm: Bright Nights mods, as shipped
-  with Bright Nights (https://github.com/cataclysmbn/Cataclysm-BN):
-  - Arcana and Magic Items, by Chaosvolt
-  - Cataclysm++, by Noctifer
-  - Mythical Martial Arts, by Photoloss (maintained by Hymore246)
-  - the Tankmod sprites in Bright Nights' core data, by the Bright Nights contributors
+- Ultica (Ultimate Cataclysm);
+- Chibi Ultica and MShockXotto+, all from https://github.com/I-am-Erk/CDDA-Tilesets;
+- sprites shipped with some Cataclysm: Bright Nights mods (Arcana and Magic Items, Mythical
+  Martial Arts, Crazy Cataclysm, and the Tankmod sprites in Bright Nights' core data).
 
-Cataclysm: Dark Days Ahead, Cataclysm: Bright Nights and Cataclysm: The Last Generation are
-licensed CC-BY-SA 3.0 by their contributors. No game files are included in this collection.
+Each ATTRIBUTION.md lists the sources, the revisions used, the artists or where their credits
+are, what we used, and what we changed. Where a source does not record who drew something, it
+says so; we have not guessed. The upstream credits and licence notices follow, unchanged, in the
+same file. None of the upstream projects or people made or endorse this collection.
 
-All other sprites in the tilesets were made for this collection from the works above and are
-released under the same licence. In Ultica Omni and Chibi Omni, the monsters and items their base
-tileset has no sprite for were made with a locally run image model (Z-Image Turbo), starting from
-that tileset's own sprites (where it has a similar one) and descriptions from the games, then
-picked and placed by hand.
+The sprites made for these tilesets are adaptations of those works and are released under CC BY-SA
+3.0. They include AI-assisted images made with a locally run image model (Z-Image Turbo), started
+from the base tileset's own sprites where it had a similar one, and picked by hand.
+
+The tilesets include the base tilesets' sprite sheets as the games ship them. No other game files
+are included.
+
+2. The installer
+----------------
+
+install.py, install.bat, install.sh, engine/
+
+These are also licensed under CC BY-SA 3.0:
+https://creativecommons.org/licenses/by-sa/3.0/
+
+The installer reads your game's data and writes a tileset to your game's gfx folder. On a game
+version the tilesets were not built for, it may borrow sprites from the game's own copy of the base
+tileset (gfx/UltimateCataclysm or gfx/ChibiUltica). It does this only for things the tileset
+cannot show at all. Those sprites are not part of this collection. They remain under the game's
+licence and credits.
+
+The installed tileset then holds FROM_GAME.txt. That file records:
+
+- the game version;
+- the sheets and entries taken;
+- the links the game gives;
+- whether attribution information was available.
+
+The text of the licence and credits files the game ships for that tileset is copied into it,
+kept separate from the tileset's own records.
+
+On Windows, the installer may download a portable copy of Python into .python/. Python is not part
+of this collection and keeps its own licence.
+
+Full legal text of CC BY-SA 3.0: https://creativecommons.org/licenses/by-sa/3.0/legalcode
+(also included at the end of each tileset's LICENSE.txt)

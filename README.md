@@ -21,6 +21,20 @@ That's it. **You must run the `install` script again whenever you update the gam
 
 *It uses Python so If you don't have it, the first run downloads a portable copy (about 15 MB) into this folder. Nothing gets installed on your system, and you only need internet that first time.*
 
+## Why a script?
+
+A tileset is basically a list that says "this thing gets this picture". The game looks each thing
+up by its ID, and when it can't find one, it shows a letter instead.
+
+The problem is that every game version has a different set of things. Updates add new ones,
+rename old ones and remove others. Bright Nights and The Last Generation differ even more, and so
+does every mod. A normal tileset is a fixed list, so it can only ever fully match one version.
+
+Instead of shipping a separate tileset for every version, I ship all the pictures, and the
+script writes the list for the game you actually have. It doesn't draw anything; it only matches
+the pictures in this folder to your game. That's also why you run it again after an update: your
+game changed, so the list has to be rebuilt.
+
 ## Which games it works with
 
 - Any Cataclysm: Dark Days Ahead version, old or new, including experimentals.
@@ -39,7 +53,19 @@ Delete the `UlticaOmni` and `ChibiOmni` folders inside your game's `gfx` folder,
 
 Free to use, share and change under
 [CC-BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/), the same licence as
-Cataclysm and Ultica. See [LICENSE](LICENSE) for the details and credits.
+Cataclysm and Ultica. There are a few exceptions; the main one is a single sprite in Chibi Omni,
+from Dungeon Crawl Stone Soup, which is CC0. See [LICENSE](LICENSE) for how the tilesets and
+the installer are licensed.
+
+The tilesets are built on other people's work. Who made what, and what I changed, is listed in
+each tileset's attribution file:
+
+- [Ultica Omni attribution](tilesets/UlticaOmni/ATTRIBUTION.md)
+- [Chibi Omni attribution](tilesets/ChibiOmni/ATTRIBUTION.md)
+
+If the install script borrows sprites from your game's own Ultica or Chibi Ultica (step 4 below),
+it notes what it took, and the game's credits for it, in `FROM_GAME.txt` inside the installed
+tileset.
 
 ## How it works
 

@@ -117,6 +117,9 @@ def main():
               " what they look like, %d not in our tileset and taken from the game's %s, %d without"
               " (the game shows its fallback letter)"
               % ("", c["total"], c["own"], c["mapped"], c["from_game"], t["based_on"], c["none"]))
+        if c.get("record"):
+            print("  %-20s what was taken from the game, and its credits: %s"
+                  % ("", os.path.join(dest, c["record"])))
     if not a.remove and not failed:
         print("\nIn game: Settings > Graphics > Tileset, then pick one of the above."
               "\nRun this again after every game update.")

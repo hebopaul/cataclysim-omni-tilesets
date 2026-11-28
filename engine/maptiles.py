@@ -11,15 +11,19 @@ Nothing is drawn.  Installing:
      that uses that sprite
   4. only for what is still left without a sprite: if the game's own copy of the base tileset
      (e.g. gfx/UltimateCataclysm) has one, take that sprite from the game (its sheet is added
-     under another name).  This is the only time anything comes from the game.
+     under another name).  This is the only time anything comes from the game, and it is
+     recorded in FROM_GAME.txt (the game's version, the sheets, the entries, and the text of
+     whatever licence and credits files the game has for that tileset).
   5. write the tileset to gfx/<Name> with those entries added, and report the coverage
 
 Standard library only.
 """
 import json
 import os
+import re
 import shutil
 import struct
+import time
 
 SEASONS = ("spring", "summer", "autumn", "winter")
 PACKED_TXT = "tileset.txt.pack"
@@ -240,6 +244,85 @@ def _index(cfg):
     return entry_of, sheet_of, have
 
 
+FROM_GAME = "FROM_GAME.txt"   # written into the installed tileset when anything was borrowed
+_DOC_WORDS = ("credit", "licen", "readme", "attribution", "copying", "author", "notice")
+_LINK = re.compile(r"https?://[^\s<>\"')\]]+")
+
+
+def _version_lines(game):
+    try:
+        with open(os.path.join(game, "VERSION.txt"), encoding="utf-8", errors="replace") as f:
+            return [ln.strip() for ln in f if ln.strip()]
+    except OSError:
+        return []
+
+
+def record_borrowed(out, game, base, stock_dir, copies, ids):
+    """Account for sheets taken from the game's own copy of the base tileset, in one file: which
+    game, which tileset and sheets, which entries, the links its licence/credit files give, and
+    those files' text, unchanged (kept apart from the tileset's own attribution).  Says so plainly
+    when the game has no such information.  Returns the record's path, relative to the tileset."""
+    found = []   # paths in the game, "/"-separated
+    for f in sorted(os.listdir(stock_dir)):
+        low = f.lower()
+        if os.path.isfile(os.path.join(stock_dir, f)) and (
+                low == "tileset.txt" or (any(w in low for w in _DOC_WORDS) and not low.endswith((".png", ".json")))):
+            found.append("gfx/%s/%s" % (base, f))
+    # the game's own licence file covers the art it ships (its LICENSE-<font>.txt and the like don't)
+    for f in sorted(os.listdir(game)):
+        if os.path.isfile(os.path.join(game, f)) and f.lower() in ("license.txt", "license", "license.md"):
+            found.append(f)
+    links, texts = [], []
+    for src in found:
+        with open(os.path.join(game, *src.split("/")), encoding="utf-8", errors="replace") as fh:
+            t = fh.read().replace("\r\n", "\n").rstrip("\n")
+        texts.append((src, t))
+        for url in _LINK.findall(t):
+            url = url.rstrip(".,;:")
+            # the game's licence also lists code libraries: only its Creative Commons links count
+            if (src.startswith("gfx/") or "creativecommons.org" in url) and url not in links:
+                links.append(url)
+    art_docs = [s for s in found if s.startswith("gfx/") and not s.endswith("/tileset.txt")]
+    has_txt = any(s.endswith("/tileset.txt") for s in found)
+    game_lic = [s for s in found if not s.startswith("gfx/")]
+
+    L = ["Sprites borrowed from the game",
+         "==============================",
+         "",
+         "The installer took the sprites below from the game's own copy of the %s tileset," % base,
+         "because this tileset had nothing for them on this game version.  They are not part of this",
+         "tileset's own art, and its ATTRIBUTION.md (in the collection, next to the tileset's folder)",
+         "does not cover them.  What the game says about them is recorded here, kept apart from that.",
+         "",
+         "Game (its VERSION.txt):"]
+    L += ["  " + ln for ln in (_version_lines(game) or ["(no VERSION.txt: the game version is unknown)"])]
+    L += ["", "Base tileset: gfx/%s" % base, "", "Sheets copied (the game's file -> the file in this tileset):"]
+    L += ["  gfx/%s/%s -> %s" % (base, src, name) for src, name in copies]
+    L += ["", "Entries that use them (%d):" % len(ids)]
+    L += ["  " + i for i in sorted(set(ids))]
+    L += ["", "Licence and attribution files found (their text follows below, unchanged):"]
+    L += ["  " + s for s in found] or ["  none"]
+    L += ["", "Attribution links given in those files:"]
+    L += ["  " + u for u in links] or ["  none"]
+    L += [""]
+    if not found:
+        L += ["ATTRIBUTION INFORMATION UNAVAILABLE: the game has no licence, credits or tileset.txt file",
+              "for gfx/%s, so who made these sprites and under which licence is not known here." % base]
+    elif not art_docs and not has_txt:
+        L += ["NOTE: the game has no credits or tileset.txt for gfx/%s.  Only the game's own licence" % base,
+              "file above was found; the individual artists of these sprites are not recorded here."]
+    elif not art_docs:
+        L += ["NOTE: the game's gfx/%s has no separate credits file; its tileset.txt (below) is" % base,
+              "all the attribution the game ships for it."]
+    if not game_lic:
+        L += ["NOTE: no LICENSE.txt was found in the game folder."]
+    for src, t in texts:
+        L += ["", "-" * 100, "%s (from the game, unchanged)" % src, "-" * 100, "", t]
+    with open(os.path.join(out, FROM_GAME), "w", encoding="utf-8", newline="\n") as f:
+        f.write("\n".join(L) + "\n")
+    return FROM_GAME
+
+
 def install(tileset_dir, game, out_dir, base=None):
     """Returns coverage over the game's drawable objects:
     {"total", "own", "mapped", "from_game", "none"}.
@@ -352,13 +435,24 @@ def install(tileset_dir, game, out_dir, base=None):
     shutil.copytree(tileset_dir, tmp)
     for src, name in copies:
         shutil.copy2(os.path.join(stock_dir, src), os.path.join(tmp, name))
+    if copies:
+        cov["record"] = record_borrowed(tmp, game, base, stock_dir, copies, [new for new, _e, _k in imports])
     if os.path.exists(os.path.join(tmp, PACKED_TXT)):
         os.replace(os.path.join(tmp, PACKED_TXT), os.path.join(tmp, "tileset.txt"))
     if os.path.exists(os.path.join(tmp, ALIASES)):   # only the installer needs it
         os.remove(os.path.join(tmp, ALIASES))
     with open(os.path.join(tmp, "tile_config.json"), "w", encoding="utf-8") as f:
         json.dump(cfg, f, indent=1)
-    if os.path.isdir(out_dir):
-        shutil.rmtree(out_dir)
-    os.rename(tmp, out_dir)
+    # Windows: a virus scanner or the search indexer briefly holds freshly written files, which
+    # makes removing or renaming their folder fail for a moment; wait and try again
+    for attempt in range(20):
+        try:
+            if os.path.isdir(out_dir):
+                shutil.rmtree(out_dir)
+            os.rename(tmp, out_dir)
+            break
+        except PermissionError:
+            if attempt == 19:
+                raise
+            time.sleep(0.5)
     return cov
