@@ -28,6 +28,12 @@ Licence: CC BY-SA 3.0, except where noted. See [LICENSE.txt](LICENSE.txt).
       - 2026-09-19-2324, [commit 7b2efa5](https://github.com/CleverRaven/Cataclysm-DDA/commit/7b2efa5cea38e4d4d97dd0e63b28b9148623da59)
       - 2024-11-23-1857, [commit 78fd6e3](https://github.com/CleverRaven/Cataclysm-DDA/commit/78fd6e3af9fd75b2e6f0b1c603ce34c7ab222610)
       - 2023-03-01-0054, [commit d6ec466](https://github.com/CleverRaven/Cataclysm-DDA/commit/d6ec466140839dd70c1a43671eb4a08b007695c2)
+    - Cataclysm: There Is Still Hope 2023-10-25-1757,
+      [commit b1cfdb2](https://github.com/Cataclysm-TISH-team/Cataclysm-TISH/commit/b1cfdb2b7eb7df9597c17ee2b0fc5bff7be845d9),
+      for the one set only its copy has: an older version of Ultica's chicken-wire fence, used for
+      `t_chickenwire_fence_summer_season`. The CDDA-Tilesets history shows that fence added and
+      fixed by hoasd1 in 2023 (commits 669dca1, 22bb2ef and 8b5dda9); its folder has no credits
+      file of its own.
   - The credits come from the source repository, <https://github.com/I-am-Erk/CDDA-Tilesets>, at
     [commit eab55f0](https://github.com/I-am-Erk/CDDA-Tilesets/tree/eab55f0e2e4686345e1fbc4b1ce8f2bb1b459bed)
     (2026-11-25).
@@ -83,6 +89,12 @@ notices, which cover the tilesets they ship, are in [Record C](#record-c-licence
 - [Cataclysm: The Last Generation](https://github.com/Cataclysm-TLG/Cataclysm-TLG), build 2026-11-27-2335,
   [commit 7d43360](https://github.com/Cataclysm-TLG/Cataclysm-TLG/commit/7d43360e8fa103fc37f2212144c05bea8ff69bb8).
   It ships no Ultica, so Ultica Omni's entries for it reuse the Bright Nights copy.
+- [Cataclysm: Arsenic and Old Lace](https://github.com/josihosi/Cataclysm-AOL), build 2026-11-22-0010,
+  [commit e414889](https://github.com/josihosi/Cataclysm-AOL/commit/e4148899bd9320f69d1ab74aad10ba9fc3757eb0).
+- [Cataclysm: There Is Still Hope](https://github.com/Cataclysm-TISH-team/Cataclysm-TISH), build 2023-10-25-1757,
+  [commit b1cfdb2](https://github.com/Cataclysm-TISH-team/Cataclysm-TISH/commit/b1cfdb2b7eb7df9597c17ee2b0fc5bff7be845d9).
+- [Cataclysm: Era Of Decay](https://github.com/AtomicFox556/Cataclysm-EOD), build 2024-02-05-0550,
+  [commit 97a5480](https://github.com/AtomicFox556/Cataclysm-EOD/commit/97a5480a5ade53c03284bc1f6eb4f205cfdd412e).
 
 ## Ultica Iso Omni: the isometric version
 
@@ -1374,6 +1386,30 @@ The mod Magical Nights is licensed under the Creative Commons Attribution-ShareA
 
 **Cataclysm-TLG LICENSE.txt (excerpt: the paragraphs on the game's content; the rest covers fonts, sounds and code libraries)**  
 Cataclysm: The Last Generation, build 2026-11-27-2335, commit 7d43360e8fa103fc37f2212144c05bea8ff69bb8
+
+```text
+Cataclysm is licensed under the Creative Commons Attribution-ShareAlike 3.0 Unported License. To view a copy of this license, visit http://creativecommons.org/licenses/by-sa/3.0/ or send a letter to Creative Commons, 444 Castro Street, Suite 900, Mountain View, California, 94041, USA.
+```
+
+
+**Cataclysm-AOL LICENSE.txt (excerpt: the paragraph on the game's content; the rest covers fonts and code libraries)**  
+Cataclysm: Arsenic and Old Lace, build 2026-11-22-0010, commit e4148899bd9320f69d1ab74aad10ba9fc3757eb0
+
+```text
+Cataclysm is licensed under the Creative Commons Attribution-ShareAlike 3.0 Unported License. To view a copy of this license, visit http://creativecommons.org/licenses/by-sa/3.0/ or send a letter to Creative Commons, 444 Castro Street, Suite 900, Mountain View, California, 94041, USA.
+```
+
+
+**Cataclysm-TISH LICENSE.txt (excerpt: the paragraph on the game's content; the rest covers fonts and code libraries)**  
+Cataclysm: There Is Still Hope, build 2023-10-25-1757, commit b1cfdb2b7eb7df9597c17ee2b0fc5bff7be845d9
+
+```text
+Cataclysm is licensed under the Creative Commons Attribution-ShareAlike 3.0 Unported License. To view a copy of this license, visit http://creativecommons.org/licenses/by-sa/3.0/ or send a letter to Creative Commons, 444 Castro Street, Suite 900, Mountain View, California, 94041, USA.
+```
+
+
+**Cataclysm-EOD LICENSE.txt (excerpt: the paragraph on the game's content; the rest covers fonts and code libraries)**  
+Cataclysm: Era Of Decay, build 2024-02-05-0550, commit 97a5480a5ade53c03284bc1f6eb4f205cfdd412e
 
 ```text
 Cataclysm is licensed under the Creative Commons Attribution-ShareAlike 3.0 Unported License. To view a copy of this license, visit http://creativecommons.org/licenses/by-sa/3.0/ or send a letter to Creative Commons, 444 Castro Street, Suite 900, Mountain View, California, 94041, USA.
