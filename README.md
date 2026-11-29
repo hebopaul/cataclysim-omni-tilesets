@@ -9,6 +9,7 @@ I did this for two tilesets (Ultica and Chibi Ultica) for now, but might probabl
 
 - **Ultica Omni**: the Ultica look.
 - **Chibi Omni**: the Chibi Ultica look.
+- **Ultica Iso Omni**: Ultica Omni for the game's isometric view, with walls and furniture in 3D ([attribution](tilesets/UlticaIsoOmni/ATTRIBUTION.md)).
 
 ## How to use it
 
@@ -80,7 +81,10 @@ and forks. The install script just matches those pictures to your game:
    thing that got renamed), it gets that picture instead.
 4. If something is still missing and your game's own Ultica happens to have a picture for it,
    it borrows that one.
-5. It saves the result as a new tileset in your game's `gfx` folder. Nothing else in your
+5. On the world map, anything with no picture of its own or of what it looks like gets the
+   closest one the tileset has (a roof, a parking lot, a basement, a plain building) instead of
+   a letter, and the pieces of big buildings turn with the building when the game rotates it.
+6. It saves the result as a new tileset in your game's `gfx` folder. Nothing else in your
    game is touched.
 
 Every game update can add, rename or remove things, which is why you run it again after

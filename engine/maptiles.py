@@ -166,6 +166,190 @@ def drawable(objs, kind, i):
     return True
 
 
+# ------------------------------------------------------------------ the overmap
+# The game finds overmap pictures by itself along looks_like, so only two things are added here:
+#  - a picture for overmap terrain that reaches none of ours (the game would show its letter):
+#    by the words of its id, else by its level (underground), else by the game's own symbol and
+#    colour (what other terrain drawn alike uses), else a plain building
+#  - rotation: the game turns an overmap sprite only if its entry says "rotates".  Terrain the game
+#    rotates gets a rotating copy of its entry when that entry has views for each direction, or
+#    when it is one piece of a bigger building (else a rotated building comes out jumbled)
+# Both are added as new entries after ours (the game takes the last entry of an id); ours stay.
+OM_WORDS = [   # (words of the id, pictures to use, first we have)
+    ({"roof", "roofs", "rooftop"}, ("hangar_roof", "warehouse_roof")),
+    ({"basement", "cellar", "bunker", "vault", "underground", "sublevel"}, ("house_08_basement",)),
+    ({"mine", "mines", "cave", "caves", "cavern", "tunnel", "tunnels", "ants", "anthill", "hive"},
+     ("cave_underground",)),
+    ({"sewer", "sewers"}, ("sewer",)),
+    ({"parking", "apron", "lot", "tarmac", "helipad"}, ("s_lot",)),
+    ({"field", "fields", "golf", "golfcourse", "park", "cground", "campground", "yard", "garden",
+      "pasture", "meadow", "orchard"}, ("field",)),
+    ({"forest", "woods", "grove"}, ("forest",)),
+    ({"lake", "pond", "pool", "water"}, ("lake_surface",)),
+    ({"cemetery", "graveyard"}, ("cemetery_small",)),
+]
+OM_UNDER = ("house_08_basement",)
+OM_PLAIN = ("generic_city_building", "generic_city_building_no_sidewalk")
+OM_SKIP = ("debug", "omt_obsolete", "unexplored", "null")
+OM_NOT_A_LOOK = {"open_air", "solid_earth", "empty_rock", "deep_rock", "rock", "lake_water_cube", "lake_bed",
+                 "unexplored_terrain"}   # sky, rock and water volumes: never a picture for a building
+
+
+def read_overmap(game):
+    """({overmap terrain id: [definitions]}, [overmap specials and city buildings]) of the game and
+    its bundled mods."""
+    om, specials = {}, []
+    for root in [os.path.join(game, "data", "json")] + _mod_roots(game):
+        for d, _, files in os.walk(root):
+            for f in sorted(files):
+                if not f.endswith(".json"):
+                    continue
+                try:
+                    with open(os.path.join(d, f), encoding="utf-8") as fh:
+                        data = json.load(fh)
+                except (OSError, ValueError):
+                    continue
+                for o in data if isinstance(data, list) else [data]:
+                    if not isinstance(o, dict):
+                        continue
+                    if o.get("type") == "overmap_terrain":
+                        ids = o.get("id") or o.get("abstract")
+                        for i in ids if isinstance(ids, list) else [ids]:
+                            if isinstance(i, str):
+                                om.setdefault(i, []).append(o)
+                    elif o.get("type") in ("overmap_special", "city_building"):
+                        specials.append(o)
+    return om, specials
+
+
+def _om_eff(om, i, key, depth=0):
+    for o in reversed(om.get(i, [])):
+        if key in o:
+            return o[key]
+        parent = o.get("copy-from")
+        return _om_eff(om, parent, key, depth + 1) if parent and parent != i and depth < 20 else None
+    return None
+
+
+def _om_flags(om, i):
+    fl = set(_om_eff(om, i, "flags") or [])
+    for o in om.get(i, []):
+        fl |= set((o.get("extend") or {}).get("flags", []))
+        fl -= set((o.get("delete") or {}).get("flags", []))
+    return fl
+
+
+def _om_resolve(om, have, i):
+    """Our sprite for this terrain the way the game finds it: its own, or along looks_like."""
+    todo, seen = [i], set()
+    while todo:
+        x = todo.pop(0)
+        if x in have:
+            return x
+        if x in seen:
+            continue
+        seen.add(x)
+        for o in om.get(x, []):
+            nxt = o.get("looks_like") or o.get("copy-from")
+            todo += [n for n in (nxt if isinstance(nxt, list) else [nxt]) if isinstance(n, str) and n != x]
+    return None
+
+
+def _om_pieces(specials):
+    """{terrain id: level} for the pieces of buildings bigger than one tile that the game may
+    rotate (level None when unknown)."""
+    out = {}
+    for s in specials:
+        if s.get("rotate") is False:
+            continue
+        ov = s.get("overmaps")
+        if isinstance(ov, dict):          # mutable specials: pieces joined at random
+            pts = [(v.get("overmap"), None) for v in ov.values() if isinstance(v, dict)]
+            multi = len(pts) > 1
+        else:
+            pts = [(p.get("overmap"), p.get("point")) for p in ov or [] if isinstance(p, dict)]
+            multi = len({tuple(pt[:2]) for _o, pt in pts if isinstance(pt, list)}) > 1
+        if not multi:
+            continue
+        for oid, pt in pts:
+            if not isinstance(oid, str):
+                continue
+            base = re.sub(r"_(north|east|south|west)$", "", oid)
+            out.setdefault(base, pt[2] if isinstance(pt, list) and len(pt) > 2 else None)
+    return out
+
+
+def _views(entry):
+    fg = entry.get("fg")
+    return len(fg) if isinstance(fg, list) and fg and all(isinstance(x, int) for x in fg) else 1
+
+
+def map_overmap(cfg, entry_of, sheet_of, have, game):
+    """Adds the overmap entries described above.  Returns {"total", "own", "looks_like",
+    "added", "rotated", "none"}."""
+    om, specials = read_overmap(game)
+    pieces = _om_pieces(specials)
+    real = sorted(i for i, defs in om.items() if any("id" in o for o in defs))
+    resolved = {i: _om_resolve(om, have, i) for i in real}
+
+    def usable(t):
+        return t in entry_of and not entry_of[t].get("multitile")
+
+    # the game's own symbol and colour -> the picture most terrain drawn that way has
+    votes = {}
+    for i in real:
+        t = resolved[i]
+        if t and usable(t) and t not in OM_NOT_A_LOOK:
+            k = (_om_eff(om, i, "sym"), _om_eff(om, i, "color"))
+            votes.setdefault(k, {}).setdefault(t, 0)
+            votes[k][t] += 1
+    by_look = {k: max(v, key=lambda t: (v[t], t)) for k, v in votes.items()}
+
+    def first(cands):
+        return next((c for c in cands if usable(c)), None)
+
+    def pick(i):
+        words = set(w for w in re.split(r"[_\W\d]+", i.lower()) if w)
+        for ws, cands in OM_WORDS:
+            if words & ws and first(cands):
+                return first(cands)
+        z = pieces.get(i)
+        if (z is not None and z < 0) or re.search(r"_-\d+$|_b\d+$|_under", i):
+            return first(OM_UNDER)
+        t = by_look.get((_om_eff(om, i, "sym"), _om_eff(om, i, "color")))
+        return t or first(OM_PLAIN)
+
+    def append(i, target, rotate):
+        e = dict(entry_of[target], id=i)
+        if rotate:
+            e["rotates"] = True
+        cfg["tiles-new"][sheet_of[target]]["tiles"].append(e)
+
+    stats = {"total": 0, "own": 0, "looks_like": 0, "added": 0, "rotated": 0, "none": 0}
+    for i in real:
+        if i.startswith(OM_SKIP) or i in OM_SKIP:
+            continue
+        stats["total"] += 1
+        fl = _om_flags(om, i)
+        turns = not fl & {"NO_ROTATE", "LINEAR"} and not _om_eff(om, i, "line_drawing")
+        target = resolved[i]
+        if target is None:
+            target = pick(i)
+            if target is None:
+                stats["none"] += 1
+                continue
+            e = entry_of[target]
+            append(i, target, turns and not e.get("rotates") and (i in pieces or _views(e) > 1))
+            stats["added"] += 1
+            continue
+        stats["own" if target == i else "looks_like"] += 1
+        e = entry_of.get(target, {})
+        if turns and not e.get("rotates") and not e.get("multitile") and (i in pieces or _views(e) > 1):
+            append(i, target, True)
+            stats["rotated"] += 1
+    return stats
+
+
 def _ids(entry):
     i = entry["id"]
     return i if isinstance(i, list) else [i]
@@ -371,6 +555,9 @@ def install(tileset_dir, game, out_dir, base=None):
             added.add(tid)
             add(tid, target, entry_of,
                 lambda new, old: cfg["tiles-new"][sheet_of[old]]["tiles"].append(dict(entry_of[old], id=new)))
+
+    # the overmap: pictures for terrain the game would show as a letter, and rotation
+    cov["overmap"] = map_overmap(cfg, entry_of, sheet_of, have, game)
 
     # the gaps: take the sprite from the game's own base tileset, if it has one
     stock_dir = os.path.join(game, "gfx", base) if base else None

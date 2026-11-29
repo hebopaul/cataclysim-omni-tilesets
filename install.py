@@ -117,6 +117,11 @@ def main():
               " what they look like, %d not in our tileset and taken from the game's %s, %d without"
               " (the game shows its fallback letter)"
               % ("", c["total"], c["own"], c["mapped"], c["from_game"], t["based_on"], c["none"]))
+        o = c.get("overmap")
+        if o:
+            print("  %-20s overmap: %d kinds of terrain: %d with their own picture, %d with the picture of"
+                  " what they look like, %d given the nearest picture we have, %d made to turn with"
+                  " their building" % ("", o["total"], o["own"], o["looks_like"], o["added"], o["rotated"]))
         if c.get("record"):
             print("  %-20s what was taken from the game, and its credits: %s"
                   % ("", os.path.join(dest, c["record"])))
